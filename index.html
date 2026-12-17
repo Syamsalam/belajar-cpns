@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/belajar-cpns/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Belajar SKD CPNS: tips & trik cepat TWK, TIU, TKP, contoh penerapan langkah demi langkah, dan tryout gaya CAT BKN." />
+    <meta name="theme-color" content="#1d4ed8" />
+    <title>Belajar SKD CPNS</title>
+    <script>
+      // Apply the saved/system theme before first paint to avoid a light flash in dark mode.
+      try {
+        const t = JSON.parse(localStorage.getItem('cpns-theme') || '{}').state?.theme || 'system'
+        const dark = t === 'dark' || (t === 'system' && matchMedia('(prefers-color-scheme: dark)').matches)
+        document.documentElement.classList.toggle('dark', dark)
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

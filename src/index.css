@@ -1,0 +1,35 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  @apply bg-slate-50 text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100;
+}
+
+/* Visible keyboard focus everywhere. */
+:focus-visible {
+  @apply outline-2 outline-offset-2 outline-blue-500;
+}
+
+/* Brief highlight when jumping to a trick card via ?trik=… */
+@keyframes flash {
+  0% {
+    box-shadow: 0 0 0 0 rgb(59 130 246 / 0.6);
+  }
+  100% {
+    box-shadow: 0 0 0 12px rgb(59 130 246 / 0);
+  }
+}
+
+.flash {
+  animation: flash 1.2s ease-out 2;
+}
