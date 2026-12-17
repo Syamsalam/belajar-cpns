@@ -2,12 +2,19 @@ import { useEffect, useState } from 'react'
 
 let pdfProbe: Promise<boolean> | null = null
 
+/** GitHub Pages only serves static files, so probing there would just log a 404. */
+function isStaticHost(): boolean {
+  return typeof location !== 'undefined' && location.hostname.endsWith('.github.io')
+}
+
 /** Resolves true only when served by `vite dev/preview` with PDF_ROOT configured (never on GitHub Pages). */
 export function pdfAvailable(): Promise<boolean> {
   if (!pdfProbe) {
-    pdfProbe = fetch(`${import.meta.env.BASE_URL}__pdf/__health`, { cache: 'no-store' })
-      .then(async (r) => r.ok && (await r.json()).ok === true)
-      .catch(() => false)
+    pdfProbe = isStaticHost()
+      ? Promise.resolve(false)
+      : fetch(`${import.meta.env.BASE_URL}__pdf/__health`, { cache: 'no-store' })
+          .then(async (r) => r.ok && (await r.json()).ok === true)
+          .catch(() => false)
   }
   return pdfProbe
 }
